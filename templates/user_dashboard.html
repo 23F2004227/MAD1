@@ -1,0 +1,96 @@
+<div class="container mt-5">
+
+
+    <h1>Available Treks</h1>
+
+    <hr>
+
+
+
+    {% if treks %}
+
+
+    <table class="table table-bordered">
+
+
+        <tr>
+            <th>Trek Name</th>
+            <th>Category</th>
+            <th>Difficulty</th>
+            <th>Duration</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Document</th>
+        </tr>
+
+
+
+        {% for trek in treks %}
+
+
+        <tr>
+
+            <td>{{ trek.trek_name }}</td>
+
+            <td>{{ trek.category.category_name }}</td>
+
+            <td>{{ trek.difficulty }}</td>
+
+            <td>{{ trek.duration }} days</td>
+
+            <td>{{ trek.trek_location }}</td>
+
+            <td>₹ {{ trek.trek_price }}</td>
+
+
+            <td>
+
+                {% if trek.trek_document %}
+
+                <a href="/static/uploads/treks/{{ trek.trek_document }}"
+                class="btn btn-primary">
+
+                    Download PDF
+
+                </a>
+
+                {% else %}
+
+                No Document
+
+                {% endif %}
+
+
+                <br><br>
+
+
+                <a href="/book_trek/{{ trek.trek_id }}"
+                class="btn btn-success">
+
+                    Book Now
+
+                </a>
+
+
+            </td>
+
+
+        </tr>
+
+
+        {% endfor %}
+
+
+    </table>
+
+
+    {% else %}
+
+
+    <p>No treks available currently.</p>
+
+
+    {% endif %}
+
+
+</div>
