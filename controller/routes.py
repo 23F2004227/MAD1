@@ -298,11 +298,62 @@ def admin_bookings():
 
         return redirect('/')
 
-
-    bookings = Booking.query.all()
-
+    # Only show pending bookings awaiting approval
+    bookings = Booking.query.filter_by(booking_status='Pending').all()
 
     return render_template(
         'admin_bookings.html',
         bookings=bookings
     )
+
+@app.route('/approve_booking/<int:booking_id>')
+def approve_booking(booking_id):
+
+    if session.get('role') != 'admin':
+        return redirect('/')
+
+
+    booking = Booking.query.get(booking_id)
+
+
+    if booking:
+
+        booking.booking_status = "Accepted"
+        db.session.commit()
+        flash("Booking approved successfully")
+
+
+    else:
+
+        flash("Booking not found")
+
+
+    return redirect('/admin_bookings')
+
+
+
+@app.route('/reject_booking/<int:booking_id>')
+def reject_booking(booking_id):
+
+    if session.get('role') != 'admin':
+        return redirect('/')
+
+
+    booking = Booking.query.get(booking_id)
+
+
+    if booking:
+
+        booking.booking_status = "Rejected"
+
+        db.session.commit()
+
+        flash("Booking rejected")
+
+
+    else:
+
+        flash("Booking not found")
+
+
+    return redirect('/admin_bookings')
