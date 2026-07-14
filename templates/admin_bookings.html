@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Admin Bookings
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container mt-5">
+
+
+    <h1>
+        All Bookings
+    </h1>
+
+
+    <hr>
+
+
+    <table class="table table-bordered">
+
+
+        <tr>
+
+            <th>
+                User
+            </th>
+
+            <th>
+                Trek
+            </th>
+
+            <th>
+                Booking Status
+            </th>
+
+            <th>
+                Payment Status
+            </th>
+
+            <th>
+                Action
+            </th>
+
+
+        </tr>
+
+
+
+        {% for booking in bookings %}
+
+
+        <tr>
+
+
+            <td>
+                {{ booking.user.user_email }}
+            </td>
+
+
+            <td>
+                {{ booking.trek.trek_name }}
+            </td>
+
+
+            <td>
+                {{ booking.booking_status }}
+            </td>
+
+
+            <td>
+                {{ booking.payment_status }}
+            </td>
+
+
+            <td>
+
+
+                <a href="/approve_booking/{{booking.booking_id}}" class="btn btn-success">
+
+                    Approve
+
+                </a>
+
+
+                <a href="/reject_booking/{{booking.booking_id}}" class="btn btn-danger">
+
+                    Reject
+
+                </a>
+
+
+            </td>
+
+
+        </tr>
+
+
+        {% endfor %}
+
+
+    </table>
+
+
+</div>
+
+
+{% endblock %}

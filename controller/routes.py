@@ -357,3 +357,59 @@ def reject_booking(booking_id):
 
 
     return redirect('/admin_bookings')
+
+@app.route('/admin_summary')
+def admin_summary():
+
+    if session.get('role') != 'admin':
+        return redirect('/')
+
+    categories = TrekCategory.query.all()
+
+    category_data = []
+    category_labels = []
+    category_counts = []
+
+    for category in categories:
+        count = len(category.treks)
+        category_data.append({
+            "name": category.category_name,
+            "count": count
+        })
+        category_labels.append(category.category_name)
+        category_counts.append(count)
+
+    bookings = Booking.query.all()
+
+    booking_status = {
+        "Pending": 0,
+        "Accepted": 0,
+        "Rejected": 0
+    }
+
+    for booking in bookings:
+        if booking.booking_status in booking_status:
+            booking_status[booking.booking_status] += 1
+
+    booking_labels = list(booking_status.keys())
+    booking_counts = list(booking_status.values())
+
+    treks = Trek.query.all()
+    trek_labels = []
+    trek_counts = []
+
+    for trek in treks:
+        trek_labels.append(trek.trek_name)
+        trek_counts.append(len(trek.bookings))
+
+    return render_template(
+        'admin_summary.html',
+        category_data=category_data,
+        booking_status=booking_status,
+        category_labels=category_labels,
+        category_counts=category_counts,
+        booking_labels=booking_labels,
+        booking_counts=booking_counts,
+        trek_labels=trek_labels,
+        trek_counts=trek_counts
+    )
