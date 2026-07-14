@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Add Trek - Trek Manager
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container mt-5">
+
+
+    <form action="/add_trek" method="POST" enctype="multipart/form-data">
+
+
+        <h1 class="mb-4">
+            Add Trek
+        </h1>
+
+
+
+        <!-- Trek Name -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Trek Name
+            </label>
+
+
+            <input 
+                type="text"
+                class="form-control"
+                name="trek_name"
+                required>
+
+        </div>
+
+
+
+
+
+        <!-- Category -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Category
+            </label>
+
+
+            <select 
+                class="form-control"
+                name="category_id"
+                required>
+
+
+                <option value="">
+                    Select Category
+                </option>
+
+
+
+                {% for category in categories %}
+
+
+                <option value="{{ category.category_id }}">
+
+                    {{ category.category_name }}
+
+                </option>
+
+
+                {% endfor %}
+
+
+            </select>
+
+
+        </div>
+
+
+
+
+
+        <!-- Difficulty -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Difficulty
+            </label>
+
+
+            <input 
+                type="text"
+                class="form-control"
+                name="difficulty"
+                placeholder="Easy / Medium / Hard"
+                required>
+
+        </div>
+
+
+
+
+
+
+        <!-- Duration -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Duration (days)
+            </label>
+
+
+            <input 
+                type="number"
+                class="form-control"
+                name="duration"
+                required>
+
+        </div>
+
+
+
+
+
+
+        <!-- Location -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Location
+            </label>
+
+
+            <input 
+                type="text"
+                class="form-control"
+                name="trek_location"
+                required>
+
+        </div>
+
+
+
+
+
+
+        <!-- Available Slots -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Available Slots
+            </label>
+
+
+            <input 
+                type="number"
+                class="form-control"
+                name="available_slots"
+                required>
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Price -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Price
+            </label>
+
+
+            <input 
+                type="number"
+                class="form-control"
+                name="trek_price"
+                required>
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Status -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Status
+            </label>
+
+
+
+            <select 
+                class="form-control"
+                name="status">
+
+
+                <option value="Active">
+                    Active
+                </option>
+
+
+                <option value="Inactive">
+                    Inactive
+                </option>
+
+
+            </select>
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Trek PDF Upload -->
+
+        <div class="mb-3">
+
+
+            <label class="form-label">
+
+                Upload Trek Document (PDF)
+
+            </label>
+
+
+
+            <input 
+                type="file"
+                class="form-control"
+                name="trek_file"
+                accept=".pdf">
+
+
+        </div>
+
+
+
+
+
+
+
+        <button class="btn btn-primary">
+
+            Add Trek
+
+        </button>
+
+
+
+    </form>
+
+
+</div>
+
+
+
+{% endblock %}

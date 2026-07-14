@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="container mt-5">
+
+    <h1>Admin Dashboard</h1>
+
+    <hr>
+
+
+    <!-- Pending Staff Approval -->
+
+    <h3>Pending Staff Requests</h3>
+
+
+    {% if pending_staff %}
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Email</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+
+
+        {% for staff in pending_staff %}
+
+        <tr>
+
+            <td>{{ staff.user_email }}</td>
+
+            <td>{{ staff.user_name }}</td>
+
+            <td>
+                <a href="/approve_staff/{{ staff.user_id }}" 
+                   class="btn btn-success">
+                    Approve
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    {% else %}
+
+    <p>No pending staff requests</p>
+
+
+    {% endif %}
+
+
+
+    <hr>
+
+
+    <!-- Category Section -->
+
+    <h3>Categories</h3>
+
+
+    <a href="/add_category" class="btn btn-primary mb-3">
+        Add Category
+    </a>
+
+
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Category Name</th>
+            <th>Description</th>
+        </tr>
+
+
+        {% for category in categories %}
+
+        <tr>
+
+            <td>{{ category.category_name }}</td>
+
+            <td>{{ category.description }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+
+
+
+    <hr>
+
+
+    <!-- Trek Section -->
+
+
+    <h3>Treks</h3>
+
+
+    <a href="/add_trek" class="btn btn-primary mb-3">
+        Add Trek
+    </a>
+
+
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Trek Name</th>
+            <th>Category</th>
+            <th>Difficulty</th>
+            <th>Price</th>
+        </tr>
+
+
+
+        {% for trek in treks %}
+
+
+        <tr>
+
+            <td>{{ trek.trek_name }}</td>
+
+            <td>{{ trek.category.category_name }}</td>
+
+            <td>{{ trek.difficulty }}</td>
+
+            <td>{{ trek.trek_price }}</td>
+
+        </tr>
+
+
+        {% endfor %}
+
+
+    </table>
+
+
+</div>
+
+
+{% endblock %}
