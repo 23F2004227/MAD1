@@ -1,99 +1,173 @@
 const categoryCanvas = document.getElementById('categoryChart');
+
 const bookingCanvas = document.getElementById('bookingChart');
+
 const trekBookingCanvas = document.getElementById('trekBookingChart');
 
-function parseData(element) {
-    if (!element) {
-        return { labels: [], values: [] };
-    }
-    const labels = element.dataset.labels ? JSON.parse(element.dataset.labels) : [];
-    const values = element.dataset.values ? JSON.parse(element.dataset.values) : [];
-    return { labels, values };
-}
 
-const categoryData = parseData(categoryCanvas);
-const bookingData = parseData(bookingCanvas);
-const trekBookingData = parseData(trekBookingCanvas);
+
+// Category bar chart
 
 if (categoryCanvas) {
-    new Chart(categoryCanvas.getContext('2d'), {
+
+    const categoryConfig = {
+
         type: 'bar',
+
         data: {
-            labels: categoryData.labels,
+
+            labels: JSON.parse(categoryCanvas.dataset.labels),
+
             datasets: [
+
                 {
+
                     label: 'Number of Treks',
-                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1,
-                    data: categoryData.values
+
+                    data: JSON.parse(categoryCanvas.dataset.values),
+
+                    borderWidth: 1
+
                 }
+
             ]
+
         },
+
+
         options: {
-            responsive: true,
+
             scales: {
+
                 y: {
-                    beginAtZero: true,
-                    precision: 0
+
+                    beginAtZero: true
+
                 }
+
             }
+
         }
-    });
+
+    };
+
+
+    new Chart(categoryCanvas, categoryConfig);
+
 }
+
+
+
+
+
+// Booking status doughnut chart
 
 if (bookingCanvas) {
-    new Chart(bookingCanvas.getContext('2d'), {
+
+
+    const bookingConfig = {
+
+
         type: 'doughnut',
+
+
         data: {
-            labels: bookingData.labels,
+
+
+            labels: JSON.parse(bookingCanvas.dataset.labels),
+
+
             datasets: [
+
                 {
-                    label: 'Booking Status',
-                    backgroundColor: [
-                        'rgba(255, 205, 86, 0.7)',
-                        'rgba(75, 192, 192, 0.7)',
-                        'rgba(255, 99, 132, 0.7)'
-                    ],
-                    borderColor: [
-                        'rgba(255, 205, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(255, 99, 132, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: bookingData.values
+
+                    label: 'Bookings',
+
+
+                    data: JSON.parse(bookingCanvas.dataset.values),
+
+
+                    hoverOffset: 4
+
                 }
+
             ]
-        },
-        options: {
-            responsive: true
+
         }
-    });
+
+
+    };
+
+
+    new Chart(bookingCanvas, bookingConfig);
+
+
 }
 
+
+
+
+
+// Trek popularity bar chart
+
+
 if (trekBookingCanvas) {
-    new Chart(trekBookingCanvas.getContext('2d'), {
+
+
+    const trekConfig = {
+
+
         type: 'bar',
+
+
         data: {
-            labels: trekBookingData.labels,
+
+
+            labels: JSON.parse(trekBookingCanvas.dataset.labels),
+
+
             datasets: [
+
                 {
-                    label: 'Bookings per Trek',
-                    backgroundColor: 'rgba(153, 102, 255, 0.6)',
-                    borderColor: 'rgba(153, 102, 255, 1)',
-                    borderWidth: 1,
-                    data: trekBookingData.values
+
+                    label: 'Total Bookings',
+
+
+                    data: JSON.parse(trekBookingCanvas.dataset.values),
+
+
+                    borderWidth: 1
+
                 }
+
             ]
+
         },
+
+
         options: {
-            responsive: true,
+
+
             scales: {
+
+
                 y: {
-                    beginAtZero: true,
-                    precision: 0
+
+
+                    beginAtZero: true
+
                 }
+
             }
+
+
         }
-    });
+
+
+    };
+
+
+    new Chart(trekBookingCanvas, trekConfig);
+
+
 }

@@ -8,7 +8,6 @@ from controller.database import db
 def login():
 
     if request.method == 'GET':
-        # check if user is already logged in
         if "user_email" in session:
             return redirect('/')
 
@@ -21,7 +20,6 @@ def login():
         password = request.form.get('password', None)
 
 
-        # validate email and password
         if not email or not password:
             flash('Please provide both email and password')
             return render_template('login.html')
@@ -32,7 +30,6 @@ def login():
             return render_template('login.html')
 
 
-        # Query database to check if user exists
         user = User.query.filter_by(user_email=email).first()
 
 
@@ -41,31 +38,29 @@ def login():
             return render_template('login.html')
 
 
-        # Check password
         if user.password != password:
             flash('Incorrect password. Check your password and try again.')
             return render_template('login.html')
 
 
-        # Check staff approval
         if user.role == 'staff' and user.is_approved == False:
             flash('Your account is not approved yet. Please wait for approval.')
             return render_template('login.html')
 
 
-        # Create session
         session["user_email"] = user.user_email
         session["role"] = user.role
 
-
-        # Redirect to home page after login
-        flash('User logged in successfully!')
-        return redirect('/')
+        flash('User logged in successfully!', 'success')
+        if user.role == 'admin':
+            return redirect('/admin_dashboard')
+        if user.role == 'staff':
+            return redirect('/staff_dashboard')
+        return redirect('/user_dashboard')
     
 @app.route('/logout')
 def logout():
 
-    # remove logged-in user information
     if "user_email" in session:
         session.pop("user_email")
 
@@ -92,7 +87,6 @@ def register():
         role = request.form.get('role', None)
 
 
-        # validate email and password
         if not email or not password or not confirm_password or not name or not role:
             flash('All fields are required. Please fill in all the details.')
             return render_template('register.html')
@@ -111,14 +105,12 @@ def register():
             return render_template('register.html')
 
 
-        # Check if user already exists
         existing_user = User.query.filter_by(user_email=email).first()
         if existing_user:
             flash('User already exists. Please login.')
             return render_template('register.html')
 
 
-        # Create new user
         new_user = User(
             user_email=email,
             password=password,

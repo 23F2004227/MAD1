@@ -2,7 +2,7 @@
 
 
 {% block title %}
-Add Trek - Trek Manager
+Add Trek - TrekConnect
 {% endblock %}
 
 
@@ -16,7 +16,7 @@ Add Trek - Trek Manager
     <form action="/add_trek" method="POST" enctype="multipart/form-data">
 
 
-        <h1 class="mb-4">
+        <h1 class="mb-4 text-center">
             Add Trek
         </h1>
 
@@ -126,11 +126,6 @@ Add Trek - Trek Manager
 
         </div>
 
-
-
-
-
-
         <!-- Location -->
 
         <div class="mb-3">
@@ -148,11 +143,6 @@ Add Trek - Trek Manager
 
         </div>
 
-
-
-
-
-
         <!-- Available Slots -->
 
         <div class="mb-3">
@@ -169,12 +159,6 @@ Add Trek - Trek Manager
                 required>
 
         </div>
-
-
-
-
-
-
 
         <!-- Price -->
 
@@ -229,11 +213,44 @@ Add Trek - Trek Manager
 
         </div>
 
+        <!-- Assign Staff -->
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Assign Staff
+            </label>
+
+
+            <select 
+                class="form-control"
+                name="assigned_staff"
+                required>
+
+
+                <option value="">
+                    Select Staff Member
+                </option>
 
 
 
+                {% for staff in approved_staff %}
 
 
+                <option value="{{ staff.user_id }}">
+
+                    {{ staff.display_name }}
+
+                </option>
+
+
+                {% endfor %}
+
+
+            </select>
+
+
+        </div>
 
         <!-- Trek PDF Upload -->
 

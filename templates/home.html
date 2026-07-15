@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Home - Trek Manager{% endblock %}
+{% block title %}Home - TrekConnect{% endblock %}
 
 {% block content %}
 
@@ -8,27 +8,13 @@
 
     {% if not session.get('user_email') %}
 
-        <h1 class="text-center mt-5">Welcome to Trek Manager</h1>
+        <h1 class="text-center mt-5">Welcome to TrekConnect</h1>
         <p class="text-center">Please login or register to explore treks.</p>
 
     {% else %}
 
-        {% if session.get('role') == 'admin' %}
-
-            {% include 'staff_dashboard.html' %}
-
-
-        {% elif session.get('role') == 'staff' %}
-
-            {% include 'staff_dashboard.html' %}
-
-
-        {% elif session.get('role') == 'user' %}
-
-            {% include 'user_dashboard.html' %}
-
-
-        {% endif %}
+        <h1 class="text-center mt-5">Welcome back!</h1>
+        <p class="text-center">Use the navigation links to go to your dashboard.</p>
 
     {% endif %}
 

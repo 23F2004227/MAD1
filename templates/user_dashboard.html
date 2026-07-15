@@ -1,96 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+
 <div class="container mt-5">
 
-
-    <h1>Available Treks</h1>
-
-    <hr>
-
-
-
-    {% if treks %}
-
-
-    <table class="table table-bordered">
-
-
-        <tr>
-            <th>Trek Name</th>
-            <th>Category</th>
-            <th>Difficulty</th>
-            <th>Duration</th>
-            <th>Location</th>
-            <th>Price</th>
-            <th>Document</th>
-        </tr>
-
-
-
-        {% for trek in treks %}
-
-
-        <tr>
-
-            <td>{{ trek.trek_name }}</td>
-
-            <td>{{ trek.category.category_name }}</td>
-
-            <td>{{ trek.difficulty }}</td>
-
-            <td>{{ trek.duration }} days</td>
-
-            <td>{{ trek.trek_location }}</td>
-
-            <td>₹ {{ trek.trek_price }}</td>
-
-
-            <td>
-
-                {% if trek.trek_document %}
-
-                <a href="/static/uploads/treks/{{ trek.trek_document }}"
-                class="btn btn-primary">
-
-                    Download PDF
-
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex flex-column flex-md-row align-items-center justify-content-between mb-3">
+                <h1 class="text-center mb-3 mb-md-0">Available Treks</h1>
+                <a href="/my_bookings" class="btn btn-outline-primary btn-sm">
+                    Go to My Bookings
                 </a>
+            </div>
+            <hr>
 
-                {% else %}
+            {% if treks %}
 
-                No Document
+                    <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trek Name</th>
+                            <th>Category</th>
+                            <th>Difficulty</th>
+                            <th>Duration</th>
+                            <th>Location</th>
+                            <th>Price</th>
+                            <th>Slots</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for trek in treks %}
+                        <tr>
+                            <td>{{ trek.trek_name }}</td>
+                            <td>{{ trek.category.category_name }}</td>
+                            <td>{{ trek.difficulty }}</td>
+                            <td>{{ trek.duration }} days</td>
+                            <td>{{ trek.trek_location }}</td>
+                            <td>₹ {{ trek.trek_price }}</td>
+                            <td>{{ trek.available_slots }}</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2 align-items-center">
+                                    {% if trek.trek_document %}
+                                    <a href="/static/uploads/treks/{{ trek.trek_document }}" class="btn btn-outline-primary btn-sm">
+                                        Download PDF
+                                    </a>
+                                    {% endif %}
 
-                {% endif %}
+                                    {% if trek.available_slots <= 0 %}
+                                    <button class="btn btn-secondary btn-sm" disabled>
+                                        Slots Full
+                                    </button>
+                                    {% elif booked_trek_ids and trek.trek_id in booked_trek_ids %}
+                                    <button class="btn btn-warning btn-sm" disabled>
+                                        Already Booked
+                                    </button>
+                                    {% else %}
+                                    <a href="/book_trek/{{ trek.trek_id }}" class="btn btn-success btn-sm">
+                                        Book Now
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
 
+            {% else %}
 
-                <br><br>
+            <div class="alert alert-info" role="alert">
+                No treks available currently.
+            </div>
 
-
-                <a href="/book_trek/{{ trek.trek_id }}"
-                class="btn btn-success">
-
-                    Book Now
-
-                </a>
-
-
-            </td>
-
-
-        </tr>
-
-
-        {% endfor %}
-
-
-    </table>
-
-
-    {% else %}
-
-
-    <p>No treks available currently.</p>
-
-
-    {% endif %}
-
+            {% endif %}
+        </div>
+    </div>
 
 </div>
+
+{% endblock %}

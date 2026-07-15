@@ -1,47 +1,106 @@
 {% extends 'base.html' %}
 
-{% block title %}Admin Summary{% endblock %}
+
+{% block title %}
+Admin Summary
+{% endblock %}
+
+
 
 {% block content %}
 
+
 <div class="container mt-5">
-    <h1 class="mb-4">Admin Summary</h1>
 
-    <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card p-3">
-                <h5>Treks per Category</h5>
-                <canvas id="categoryChart"
-                    data-labels='{{ category_labels | tojson | safe }}'
-                    data-values='{{ category_counts | tojson | safe }}'>
-                </canvas>
-            </div>
+
+    <h1 class="text-center mb-4">
+        Admin Summary
+    </h1>
+
+
+
+
+    <div class="d-flex flex-column align-items-center">
+
+
+
+        <div class="card p-3 mb-4"
+             style="width: 60%;">
+
+
+            <h5 class="text-center">
+                Treks Per Category
+            </h5>
+
+
+            <canvas 
+                id="categoryChart"
+                data-labels='{{ category_labels | tojson }}'
+                data-values='{{ category_counts | tojson }}'>
+            </canvas>
+
+
         </div>
-        <div class="col-md-6 mb-4">
-            <div class="card p-3">
-                <h5>Booking Status Distribution</h5>
-                <canvas id="bookingChart"
-                    data-labels='{{ booking_labels | tojson | safe }}'
-                    data-values='{{ booking_counts | tojson | safe }}'>
-                </canvas>
-            </div>
+
+
+
+
+
+        <div class="card p-3 mb-4"
+             style="width: 60%;">
+
+
+            <h5 class="text-center">
+                Booking Status Distribution
+            </h5>
+
+
+            <canvas 
+                id="bookingChart"
+                data-labels='{{ booking_labels | tojson }}'
+                data-values='{{ booking_counts | tojson }}'>
+            </canvas>
+
+
         </div>
+
+
+
+
+
+        <div class="card p-3 mb-4"
+             style="width: 60%;">
+
+
+            <h5 class="text-center">
+                Bookings Per Trek
+            </h5>
+
+
+            <canvas 
+                id="trekBookingChart"
+                data-labels='{{ trek_labels | tojson }}'
+                data-values='{{ trek_counts | tojson }}'>
+            </canvas>
+
+
+        </div>
+
+
+
     </div>
 
-    <div class="row">
-        <div class="col-12 mb-4">
-            <div class="card p-3">
-                <h5>Total Bookings per Trek</h5>
-                <canvas id="trekBookingChart"
-                    data-labels='{{ trek_labels | tojson | safe }}'
-                    data-values='{{ trek_counts | tojson | safe }}'>
-                </canvas>
-            </div>
-        </div>
-    </div>
+
+
 </div>
 
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+
+
 
 {% endblock %}

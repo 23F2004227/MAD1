@@ -2,7 +2,7 @@
     <div class="container-fluid">
 
         <a class="navbar-brand" href="/">
-            Trek Manager
+            TrekConnect
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
@@ -21,11 +21,7 @@
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
 
-                {% if not session.get('user_email') %}
-
-                    <!-- Guest user -->
-
-                    <li class="nav-item">
+                {% if not session.get('user_email') %}                    <li class="nav-item">
                         <a class="nav-link" href="/login">
                             Login
                         </a>
@@ -41,88 +37,84 @@
                 {% else %}
 
 
-                    <!-- Admin navigation -->
-
                     {% if session.get('role') == 'admin' %}
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/admin_dashboard">
+                            <a class="nav-link {% if request.path == '/admin_dashboard' %}active{% endif %}" href="/admin_dashboard">
                                 Admin Dashboard
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/add_category">
+                            <a class="nav-link {% if request.path == '/add_category' %}active{% endif %}" href="/add_category">
                                 Add Category
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/add_trek">
+                            <a class="nav-link {% if request.path == '/add_trek' %}active{% endif %}" href="/add_trek">
                             Add Trek
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/admin_bookings">
+                            <a class="nav-link {% if request.path == '/admin_bookings' %}active{% endif %}" href="/admin_bookings">
                             Bookings
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/admin_summary' %}active{% endif %}" href="/admin_summary">
+                            Summary
+                            </a>
+                        </li>
 
-                    <!-- Staff navigation -->
 
                     {% elif session.get('role') == 'staff' %}
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/staff_dashboard">
+                            <a class="nav-link {% if request.path == '/staff_dashboard' %}active{% endif %}" href="/staff_dashboard">
                                 Staff Dashboard
                             </a>
                         </li>
 
 
-                    <!-- User navigation -->
-
                     {% elif session.get('role') == 'user' %}
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/user_dashboard">
+                            <a class="nav-link {% if request.path == '/user_dashboard' or request.path == '/' %}active{% endif %}" href="/user_dashboard">
                                 My Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/my_bookings' %}active{% endif %}" href="/my_bookings">
+                                My Bookings
                             </a>
                         </li>
 
 
                     {% endif %}
 
-
-                    <!-- Common navigation for logged-in users -->
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="/logout">
-                            Logout
-                        </a>
-                    </li>
-
-
                 {% endif %}
-
 
             </ul>
 
-
-            <!-- 
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" 
-                       type="search" 
-                       placeholder="Search" 
-                       aria-label="Search"/>
-
-                <button class="btn btn-outline-success" type="submit">
-                    Search
-                </button>
-            </form>
-            -->
-
+            <!-- Right-aligned user info and logout -->
+            {% if session.get('user_email') %}
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <span class="navbar-text me-3">
+                        {{ session.get('user_email') }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/logout">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+            {% endif %}
 
         </div>
 

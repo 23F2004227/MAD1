@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h1 class="text-center">Staff Dashboard</h1>
+    <p</p>
+
+    <h3>Assigned Treks</h3>
+
+    {% if assigned_treks %}
+    <div class="table-responsive mb-4">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Trek Name</th>
+                    <th>Category</th>
+                    <th>Difficulty</th>
+                    <th>Duration</th>
+                    <th>Location</th>
+                    <th>Price</th>
+                    <th>Available Slots</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trek in assigned_treks %}
+                <tr>
+                    <td>{{ trek.trek_name }}</td>
+                    <td>{{ trek.category.category_name }}</td>
+                    <td>{{ trek.difficulty }}</td>
+                    <td>{{ trek.duration }} days</td>
+                    <td>{{ trek.trek_location }}</td>
+                    <td>₹ {{ trek.trek_price }}</td>
+                    <td>{{ trek.available_slots }}</td>
+                    <td>{{ trek.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        No treks assigned.
+    </div>
+    {% endif %}
+
+    <h3>Booking Requests</h3>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>User Email</th>
+                    <th>Trek Name</th>
+                    <th>Booking Date</th>
+                    <th>Booking Status</th>
+                    <th>Payment Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.user.user_email }}</td>
+                    <td>{{ booking.trek.trek_name }}</td>
+                    <td>{{ booking.booking_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ booking.booking_status }}</td>
+                    <td>{{ booking.payment_status }}</td>
+                    <td>
+                        {% if booking.booking_status == 'Pending' %}
+                        <a href="/staff_accept_booking/{{ booking.booking_id }}" class="btn btn-success btn-sm me-2">Accept</a>
+                        <a href="/staff_reject_booking/{{ booking.booking_id }}" class="btn btn-danger btn-sm">Reject</a>
+                        {% else %}
+                        {{ booking.booking_status }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        No booking requests.
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

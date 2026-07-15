@@ -59,7 +59,6 @@ class TrekCategory(db.Model):
     category_name = db.Column(db.String(50),unique=True,nullable=False)
     description = db.Column(db.String(200), nullable=False)
 
-# one category can have many treks
     treks = db.relationship('Trek',backref='category',lazy=True)
 
 class CategoryDocument(db.Model):
